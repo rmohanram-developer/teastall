@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tea-brown: #4B2415;
+  --color-warm-cream: #FFF4E5;
+  --color-soft-ivory: #FFF9F0;
+  --color-golden-amber: #E5A13A;
+  --color-dark-coffee: #24140F;
+  --color-leaf-green: #587447;
+
+  --font-display: "Fraunces", "Noto Sans Tamil", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 4.5rem;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFF9F0;
+    color: #24140F;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
+}
+
+/* Decorative rising tea steam wisps (compositor-only transform & opacity) */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) translateX(0px) scaleX(0.9);
+  }
+  25% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.25;
+    transform: translateY(-34px) translateX(6px) scaleX(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-70px) translateX(-4px) scaleX(1.25);
+  }
+}
+
+.animate-steam-slow {
+  animation: steam-rise 5.2s ease-out infinite;
+}
+
+.animate-steam-medium {
+  animation: steam-rise 4.4s ease-out 1.4s infinite;
+}
+
+.animate-steam-gentle {
+  animation: steam-rise 5.8s ease-out 2.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-steam-slow,
+  .animate-steam-medium,
+  .animate-steam-gentle {
+    animation: none;
+    opacity: 0.2;
+  }
+}
